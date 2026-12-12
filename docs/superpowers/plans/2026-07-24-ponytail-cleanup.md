@@ -287,8 +287,7 @@ Delete `AlertDto` and the `'settings_updated'` / `'alert'` variants of `WsEventD
 
 ```ts
 export type WsEventDto =
-  | { type: 'measurement'; payload: MeasurementDto }
-  | { type: 'running'; payload: { startedAt: number } };
+  { type: 'measurement'; payload: MeasurementDto } | { type: 'running'; payload: { startedAt: number } };
 ```
 
 Remove the now-unused `AlertEvent, AlertKind` from the top import.

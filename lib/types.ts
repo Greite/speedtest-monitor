@@ -39,5 +39,4 @@ export function toMeasurementDto(row: Measurement): MeasurementDto {
 }
 
 export type WsEventDto =
-  | { type: 'measurement'; payload: MeasurementDto }
-  | { type: 'running'; payload: { startedAt: number } };
+  { type: 'measurement'; payload: MeasurementDto } | { type: 'running'; payload: { startedAt: number } };
