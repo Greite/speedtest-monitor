@@ -1,0 +1,9 @@
+# Dependabot opens the security updates of every ecosystem (repository setting)
+# and the version updates of GitHub Actions. Renovate (.github/renovate.json)
+# handles every other version update.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
