@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 // the specifier from Turbopack's static module-graph tracer so no build-time
 // resolution happens; `createRequire` provides the CJS require in ESM modules
 // (package.json sets "type": "module"). Callers must defer the call to
-// runtime — `next build` must never hit it.
+// runtime - `next build` must never hit it.
 const cjsRequire = createRequire(import.meta.url);
 const lazyRequireFn = new Function('r', 's', 'return r(s)') as <T>(r: NodeJS.Require, s: string) => T;
 

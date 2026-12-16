@@ -14,7 +14,7 @@ export async function hashPassword(plain: string): Promise<string> {
 }
 
 export async function verifyPassword(hashed: string, plain: string): Promise<boolean> {
-  // Note: Bun.password.verify is (password, hash) — opposite of
+  // Note: Bun.password.verify is (password, hash) - opposite of
   // @node-rs/argon2's (hash, password). Our public signature keeps the
   // prior (hashed, plain) order to avoid churn at call sites.
   try {

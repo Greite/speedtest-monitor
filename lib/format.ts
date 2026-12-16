@@ -2,7 +2,7 @@ import { resolveDisplayConfig } from './runtime-config';
 
 export function formatMbps(value: number | null | undefined): string {
   if (value == null) {
-    return '—';
+    return '-';
   }
   if (value >= 1000) {
     return `${(value / 1000).toFixed(1)} Gbps`;
@@ -12,7 +12,7 @@ export function formatMbps(value: number | null | undefined): string {
 
 export function formatMs(value: number | null | undefined): string {
   if (value == null) {
-    return '—';
+    return '-';
   }
   return `${value.toFixed(0)} ms`;
 }

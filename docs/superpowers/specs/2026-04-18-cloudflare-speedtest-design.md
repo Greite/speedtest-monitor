@@ -1,7 +1,7 @@
-# Replace fast-cli with Cloudflare Speed Test — Design Spec
+# Replace fast-cli with Cloudflare Speed Test - Design Spec
 
 Date: 2026-04-18
-Status: approved — ready for implementation plan
+Status: approved - ready for implementation plan
 
 ## Goal
 
@@ -19,7 +19,7 @@ the existing scheduler / DB / alerts / WebSocket flow.
 - Cloudflare's speedtest engine runs in Node 18+ via HTTP only: no
   browser, no sandbox, no `/dev/shm` requirement.
 - Methodology is equivalent for the user's mental model ("internet to
-  nearby CDN edge") — just a different CDN.
+  nearby CDN edge") - just a different CDN.
 - Free bonus: Cloudflare returns jitter, packet loss, and ISP / colo
   metadata we don't currently store.
 
@@ -71,7 +71,7 @@ lib/measurement/
                                        latencyLoadedMs, bufferBloatMs, jitterMs,
                                        packetLossPct, userLocation, userIp, userIsp,
                                        coloCode }
-  cloudflare.ts         runCloudflareSpeedTest() — wraps @cloudflare/speedtest
+  cloudflare.ts         runCloudflareSpeedTest() - wraps @cloudflare/speedtest
                         and maps its summary to EngineResult
   runner.ts             runMeasurement() / runMeasurementSafe() /
                         MeasurementBusyError / isMeasurementRunning
@@ -87,15 +87,15 @@ Integration points:
 - `lib/alerts/handle.ts`: unchanged (still called via `void
   handleAlertsForMeasurement(row)` from inside the runner).
 
-The public runner contract — `Promise<Measurement>` on both success and
-error paths — is preserved exactly, so no downstream code changes.
+The public runner contract - `Promise<Measurement>` on both success and
+error paths - is preserved exactly, so no downstream code changes.
 
 ## Data model
 
 Drizzle migration, additive only, on the existing `measurements` table:
 
 ```ts
-// lib/db/schema.ts — ADDITIONS to the existing measurements definition
+// lib/db/schema.ts - ADDITIONS to the existing measurements definition
 jitterMs: real('jitter_ms'),
 packetLossPct: real('packet_loss_pct'),
 userIsp: text('user_isp'),
@@ -110,7 +110,7 @@ ALTER TABLE measurements ADD COLUMN user_isp TEXT;
 ```
 
 All three are nullable. Historical rows produced by fast-cli stay `null`
-for these columns forever — intended; the data did not exist.
+for these columns forever - intended; the data did not exist.
 
 `MeasurementDto` in `lib/types.ts` gets the same three fields as
 `number | null` and `string | null`. `toMeasurementDto` forwards them.
@@ -124,7 +124,7 @@ fields are only persisted and broadcast.
 
 ### Library
 
-`@cloudflare/speedtest@^1` — official package, Node 18+ compatible,
+`@cloudflare/speedtest@^1` - official package, Node 18+ compatible,
 ~70 KB, zero native deps.
 
 ### Measurement recipe
@@ -178,7 +178,7 @@ serverLocations = coloCode ? [coloCode] : null;
 ```
 
 `coloCode` is stored both as `serverLocations[0]` (to preserve the
-existing column's usage) and — intentionally — dropped from the DTO as
+existing column's usage) and - intentionally - dropped from the DTO as
 its own field. Keeping it in `serverLocations` avoids yet another
 column and matches what the UI already shows. If a v2 wants a dedicated
 "edge" column it can split later.
@@ -247,7 +247,7 @@ continue to pass unchanged.
 
 1. Drizzle: edit `lib/db/schema.ts`, run `bunx drizzle-kit generate`,
    inspect/commit the `drizzle/NNNN_*.sql`.
-2. `bun install` — `@cloudflare/speedtest` added, `fast-cli` removed.
+2. `bun install` - `@cloudflare/speedtest` added, `fast-cli` removed.
 3. Rewrite `lib/fastcli/runner.ts` imports and file tree into
    `lib/measurement/`.
 4. Update `app/api/measurements/run/route.ts` and `lib/scheduler/index.ts`

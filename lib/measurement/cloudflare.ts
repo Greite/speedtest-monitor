@@ -26,7 +26,7 @@ const LATENCY_PROBES = 10;
 
 // Time-based probing: each phase runs for `durationMs`, every parallel stream
 // loops fixed-size requests until the time budget expires. This scales from
-// 10 Mbps links to multi-Gbps fibre without reconfiguration — the faster the
+// 10 Mbps links to multi-Gbps fibre without reconfiguration - the faster the
 // link, the more bytes we transfer in the same window.
 //
 // Defaults chosen for a ~20-second full test on high-speed connections while
@@ -40,7 +40,7 @@ const DEFAULT_DOWNLOAD_MB_PER_REQUEST = 100;
 // must fit in REQUEST_TIMEOUT_MS at (link speed / parallel streams). Lower
 // SPEEDTEST_UPLOAD_MB_PER_REQUEST on slow uplinks to avoid "produced no bytes".
 const DEFAULT_UPLOAD_MB_PER_REQUEST = 25;
-// Absolute ceiling per fetch call — protects against a stuck request hanging
+// Absolute ceiling per fetch call - protects against a stuck request hanging
 // the phase. Generous because 100 MB can take ~10 s on a 100 Mbps link.
 const REQUEST_TIMEOUT_MS = 30_000;
 

@@ -1220,7 +1220,7 @@ If the smoke test surfaced tweaks, commit them. Otherwise this task has no commi
 
 ## Self-Review Notes
 
-- **Spec coverage:** sort, filter, pagination on entire DB — all three addressed by Tasks 1-5. The global range picker is decoupled from the table (design note in header).
+- **Spec coverage:** sort, filter, pagination on entire DB - all three addressed by Tasks 1-5. The global range picker is decoupled from the table (design note in header).
 - **Placeholders:** none; every step shows concrete code or an exact command.
 - **Type consistency:** `TableQuery`, `TableFilters`, `SortColumn`, `PageSize` are defined once in `lib/measurements-query.ts` and reused across the lister, route, hook, and component. `buildFiltersFromState` uses the same field names as the URL params.
 - **Backward compat:** `/api/measurements?range=...` is untouched and continues feeding chart + KPIs via `useLiveMeasurements`.

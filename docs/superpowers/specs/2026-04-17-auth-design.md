@@ -1,7 +1,7 @@
-# Authentication & Authorization — Design Spec
+# Authentication & Authorization - Design Spec
 
 Date: 2026-04-17
-Status: approved — ready for implementation plan
+Status: approved - ready for implementation plan
 
 ## Goal
 
@@ -13,7 +13,7 @@ In-scope (v1):
 
 - Local auth: email + password, argon2id hashing
 - OIDC auth via a single configurable provider (generic OIDC)
-- Two roles: `admin` (full control) and `viewer` (read-only — GET only)
+- Two roles: `admin` (full control) and `viewer` (read-only - GET only)
 - Three bootstrap paths for the first admin: env seed, `/setup` wizard, OIDC admin-email claim
 - Admin-managed user list: add / change role / reset password / delete
 - Self-service password change for the signed-in user
@@ -40,29 +40,29 @@ Out of scope (v2+):
 | `admin`  | yes                 | yes                           | yes                | yes                       |
 | `viewer` | yes                 | **no** (403)                  | **no**             | **no** (route hidden/403) |
 
-`viewer` cannot trigger a manual measurement (`POST /api/measurements/run`) — the scheduler continues to produce measurements automatically. This is intentional: keeping the rule "GET for viewer, everything for admin" simple.
+`viewer` cannot trigger a manual measurement (`POST /api/measurements/run`) - the scheduler continues to produce measurements automatically. This is intentional: keeping the rule "GET for viewer, everything for admin" simple.
 
 ## Architecture
 
 ```
 lib/auth/
-  config.ts       loadAuthConfig() — zod-validated env for OIDC + seed + AUTH_SECRET
+  config.ts       loadAuthConfig() - zod-validated env for OIDC + seed + AUTH_SECRET
   hash.ts         hashPassword() / verifyPassword() / needsRehash() via @node-rs/argon2
   users.ts        User CRUD helpers (findByEmail, findByOidcSubject, create,
                   updateUser, updateLastLogin, deleteUser, countUsers, countAdmins)
-  bootstrap.ts    ensureSeededAdmin() — idempotent env-seed runner
+  bootstrap.ts    ensureSeededAdmin() - idempotent env-seed runner
   providers.ts    Next-auth providers array (Credentials always, OIDC conditional)
   handler.ts      NextAuth({...}) setup, exports `auth`, `signIn`, `signOut`, `handlers`
   authorize.ts    requireSession() / requireAdmin() for route handlers
 
-middleware.ts     (root) — matcher + rules enforcing auth + role on every non-public route
+middleware.ts     (root) - matcher + rules enforcing auth + role on every non-public route
 
 app/api/auth/[...nextauth]/route.ts   re-exports next-auth handlers
 app/api/auth/setup/route.ts           first-admin wizard endpoint
 app/api/account/password/route.ts     self password change
 app/api/users/route.ts                GET list / POST create
 app/api/users/[id]/route.ts           PATCH (role, name) / DELETE
-app/api/users/[id]/reset-password/route.ts   POST — admin resets someone else's password
+app/api/users/[id]/reset-password/route.ts   POST - admin resets someone else's password
 
 app/login/page.tsx      Credentials form + OIDC button if configured
 app/setup/page.tsx      First-run admin wizard (only accessible when countUsers()===0)
@@ -111,7 +111,7 @@ Decisions:
 - `oidcSubject` is stored on the first OIDC sign-in so reauth is tolerant of email changes at the IdP
 - `provider` is informational only (displayed as a badge in the admin Users table)
 - New users default to `viewer`
-- No `sessions` / `verification_tokens` tables — JWT cookies are authoritative
+- No `sessions` / `verification_tokens` tables - JWT cookies are authoritative
 
 Retention: users are never purged by the daily retention cron.
 
@@ -235,7 +235,7 @@ Single `middleware.ts` at repo root. Runtime: `nodejs` (required to call `countU
 
 Rules, in order:
 
-1. Public: `/api/auth/*`, `/_next/*`, `/favicon.ico`, static icons — pass.
+1. Public: `/api/auth/*`, `/_next/*`, `/favicon.ico`, static icons - pass.
 2. `/setup` and `/api/auth/setup`: pass iff `countUsers() === 0`; otherwise 404.
 3. No session → if API path, `401 {error: 'unauthorized'}`; else redirect to `/login?callbackUrl=<pathname>`.
 4. Session exists, but `role !== 'admin'` AND (`method !== 'GET'/'HEAD'` OR path starts with `/api/users` OR path === `/api/alerts/test`): if API, `403 {error: 'forbidden'}`; else redirect to `/`.
@@ -249,11 +249,11 @@ Rules, in order:
 | ------ | ------------------------------- | ----------------------------- | -------------------------------- | ------------------------------------- |
 | POST   | `/api/auth/setup`               | public iff `countUsers()===0` | `{email, password}`              | 204 + session cookie                  |
 | POST   | `/api/account/password`         | signed-in                     | `{currentPassword, newPassword}` | `{ok: true}`                          |
-| GET    | `/api/users`                    | admin                         | —                                | `{users: User[]}` (no `passwordHash`) |
+| GET    | `/api/users`                    | admin                         | -                                | `{users: User[]}` (no `passwordHash`) |
 | POST   | `/api/users`                    | admin                         | `{email, password, role?}`       | `{user: User}` (no `passwordHash`)    |
 | PATCH  | `/api/users/:id`                | admin                         | `{role?, name?}`                 | `{user: User}`                        |
 | POST   | `/api/users/:id/reset-password` | admin                         | `{newPassword}`                  | `{ok: true}`                          |
-| DELETE | `/api/users/:id`                | admin                         | —                                | 204                                   |
+| DELETE | `/api/users/:id`                | admin                         | -                                | 204                                   |
 
 Server-side invariants enforced in handlers beyond the middleware:
 
@@ -268,9 +268,9 @@ Server-side invariants enforced in handlers beyond the middleware:
 
 **New pages**: `/login`, `/setup`.
 
-**Login** — credentials form (email + password) plus a secondary "Sign in with `<SPEEDTEST_OIDC_DISPLAY_NAME>`" button rendered only if OIDC is configured. The `callbackUrl` query param is preserved. Invalid credentials show an inline error; rate-limiting is delegated to the reverse proxy.
+**Login** - credentials form (email + password) plus a secondary "Sign in with `<SPEEDTEST_OIDC_DISPLAY_NAME>`" button rendered only if OIDC is configured. The `callbackUrl` query param is preserved. Invalid credentials show an inline error; rate-limiting is delegated to the reverse proxy.
 
-**Setup wizard** — email + password + confirm-password (min 10 chars, client-side parity check). POSTs to `/api/auth/setup`. On success the response sets the session cookie and the client redirects to `/`.
+**Setup wizard** - email + password + confirm-password (min 10 chars, client-side parity check). POSTs to `/api/auth/setup`. On success the response sets the session cookie and the client redirects to `/`.
 
 **Header** (rendered in `app/layout.tsx` once signed in):
 
@@ -279,13 +279,13 @@ Server-side invariants enforced in handlers beyond the middleware:
 
 **Settings page** gains two cards:
 
-- `PasswordChangeCard` (always visible to signed-in user) — current + new + confirm, posts to `/api/account/password`.
-- `UsersCard` (admin only) — list with actions: Add User, Change Role (select), Reset Password, Delete. Disabled buttons with tooltip when acting on the last admin.
+- `PasswordChangeCard` (always visible to signed-in user) - current + new + confirm, posts to `/api/account/password`.
+- `UsersCard` (admin only) - list with actions: Add User, Change Role (select), Reset Password, Delete. Disabled buttons with tooltip when acting on the last admin.
 
 **Viewer read-only UX**:
 
 - Existing settings cards (SettingsForm, AlertsCard) inspect `session.user.role` and disable all inputs + action buttons when `viewer`.
-- A sticky banner `<Alert>` at the top of `/settings` reads "Read-only mode — you do not have permission to change settings".
+- A sticky banner `<Alert>` at the top of `/settings` reads "Read-only mode - you do not have permission to change settings".
 
 ## Environment variables
 
@@ -341,8 +341,8 @@ Drizzle migration:
 
 New dependencies:
 
-- `next-auth@^5` — Auth.js v5 (Next 16 App-Router compatible)
-- `@node-rs/argon2@^2` — argon2id native bindings with prebuilt binaries for linux-x64 + linux-arm64
+- `next-auth@^5` - Auth.js v5 (Next 16 App-Router compatible)
+- `@node-rs/argon2@^2` - argon2id native bindings with prebuilt binaries for linux-x64 + linux-arm64
 
 Both added to `package.json` `dependencies` and to the `bun add` list in the `runtime-deps` stage of `Dockerfile`.
 
@@ -386,12 +386,12 @@ app/api/users/[id]/route.ts
 app/api/users/[id]/reset-password/route.ts
 app/login/page.tsx
 app/setup/page.tsx
-app/layout.tsx                                (modified — SessionProvider + header)
-app/settings/page.tsx                         (modified — conditional cards + read-only banner)
+app/layout.tsx                                (modified - SessionProvider + header)
+app/settings/page.tsx                         (modified - conditional cards + read-only banner)
 components/auth/login-form.tsx, setup-form.tsx, user-menu.tsx, password-change-card.tsx
 components/users/users-card.tsx, add-user-dialog.tsx, reset-password-dialog.tsx
-components/settings/alerts-card.tsx           (modified — disable controls for viewer)
-components/settings/settings-form.tsx         (modified — idem)
+components/settings/alerts-card.tsx           (modified - disable controls for viewer)
+components/settings/settings-form.tsx         (modified - idem)
 lib/db/schema.ts                              (+ users table)
 lib/scheduler/index.ts                        (+ ensureSeededAdmin call)
 drizzle/NNNN_users.sql

@@ -4,8 +4,8 @@ import { formatMbps, formatMs, formatRelativeTime, formatTime, latencyLevel, res
 
 describe('formatMbps', () => {
   it('renders em-dash for null/undefined', () => {
-    expect(formatMbps(null)).toBe('—');
-    expect(formatMbps(undefined)).toBe('—');
+    expect(formatMbps(null)).toBe('-');
+    expect(formatMbps(undefined)).toBe('-');
   });
 
   it('shows one decimal under 100 Mbps', () => {
@@ -26,8 +26,8 @@ describe('formatMbps', () => {
 
 describe('formatMs', () => {
   it('renders em-dash for null/undefined', () => {
-    expect(formatMs(null)).toBe('—');
-    expect(formatMs(undefined)).toBe('—');
+    expect(formatMs(null)).toBe('-');
+    expect(formatMs(undefined)).toBe('-');
   });
 
   it('rounds to integer ms', () => {

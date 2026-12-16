@@ -137,7 +137,7 @@ export function KpiCards({
       <Kpi
         label="Latency"
         icon={<Gauge className="size-4 text-muted-foreground" />}
-        value={latest ? `${formatMs(latest.latencyUnloadedMs)} / ${formatMs(latest.latencyLoadedMs)}` : '—'}
+        value={latest ? `${formatMs(latest.latencyUnloadedMs)} / ${formatMs(latest.latencyLoadedMs)}` : '-'}
         level={latest ? latencyCurrentLevel : null}
         delta={null}
         sub="unloaded / loaded"

@@ -323,7 +323,7 @@ describe('runCloudflareSpeedTest', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `bunx vitest run lib/measurement/cloudflare.test.ts`
-Expected: FAIL — cannot resolve `./cloudflare`.
+Expected: FAIL - cannot resolve `./cloudflare`.
 
 - [ ] **Step 3: Implement `cloudflare.ts`**
 
@@ -563,7 +563,7 @@ describe('runMeasurement', () => {
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `bunx vitest run lib/measurement/runner.test.ts`
-Expected: FAIL — cannot resolve `./runner`.
+Expected: FAIL - cannot resolve `./runner`.
 
 - [ ] **Step 3: Implement `runner.ts`**
 
@@ -737,7 +737,7 @@ git commit -m "refactor(measurement): rename lib/fastcli to lib/measurement, dro
 
 ---
 
-## Task 8: Dockerfile — remove Chromium + swap dep
+## Task 8: Dockerfile - remove Chromium + swap dep
 
 **Files:** `Dockerfile`
 
@@ -745,7 +745,7 @@ git commit -m "refactor(measurement): rename lib/fastcli to lib/measurement, dro
 
 Open `Dockerfile`. Find the `runtime-deps` stage and the `runner` stage.
 
-- [ ] **Step 2: `runtime-deps` — swap dep**
+- [ ] **Step 2: `runtime-deps` - swap dep**
 
 Inside the `runtime-deps` stage's `bun add \` list:
 
@@ -769,9 +769,9 @@ The resulting list:
       zod@^4.3.6 \
 ```
 
-(`execa` is kept for now — auditing its usage is Task 9. Do not remove it here.)
+(`execa` is kept for now - auditing its usage is Task 9. Do not remove it here.)
 
-- [ ] **Step 3: `runner` — remove Chromium, its fonts, and all chromium purges**
+- [ ] **Step 3: `runner` - remove Chromium, its fonts, and all chromium purges**
 
 Find the `FROM ${NODE_IMAGE} AS runner` block. Replace the `ENV` block to remove the `PUPPETEER_*` vars:
 
@@ -898,7 +898,7 @@ If step 1 found hits, skip steps 2–4: execa has other consumers, leave it in p
 
 - [ ] **Step 1: Update the Stack section**
 
-Open `README.md` and look at the `## Stack` section. Find any mention of "fast.com" or "fast-cli" or "Puppeteer" or "Chromium" and replace them with Cloudflare Speed Test equivalents. Example edit — if the list has a line like `- fast-cli / puppeteer (headless Chromium)`, change it to `- @cloudflare/speedtest (HTTP-only, no browser)`.
+Open `README.md` and look at the `## Stack` section. Find any mention of "fast.com" or "fast-cli" or "Puppeteer" or "Chromium" and replace them with Cloudflare Speed Test equivalents. Example edit - if the list has a line like `- fast-cli / puppeteer (headless Chromium)`, change it to `- @cloudflare/speedtest (HTTP-only, no browser)`.
 
 Keep every other bullet unchanged.
 
@@ -919,7 +919,7 @@ first boot after the upgrade:
 
 - Three new nullable columns (`jitter_ms`, `packet_loss_pct`, `user_isp`)
   are added to the `measurements` table. Historical rows keep them
-  `null` — the data was never captured.
+  `null` - the data was never captured.
 - Post-upgrade rows record the Cloudflare edge code (e.g. `CDG`) in
   `server_locations` instead of Netflix Fast's location strings (e.g.
   `Paris, FR | Saint Denis, FR`).

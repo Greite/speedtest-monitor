@@ -125,12 +125,12 @@ export function formatMessage({ transition, timestamp }: FormatMessageInput): {
   if (event === 'fired') {
     return {
       title: `Speedtest: ${metric} ${direction} ${threshold} ${unit}`,
-      body: `Observed ${observed} ${unit} at ${when} — threshold ${threshold} ${unit}.`,
+      body: `Observed ${observed} ${unit} at ${when} - threshold ${threshold} ${unit}.`,
     };
   }
   return {
     title: `Speedtest: ${metric} recovered`,
-    body: `Back to ${observed} ${unit} at ${when} — threshold ${threshold} ${unit}.`,
+    body: `Back to ${observed} ${unit} at ${when} - threshold ${threshold} ${unit}.`,
   };
 }
 

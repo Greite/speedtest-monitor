@@ -1,7 +1,7 @@
-# Alerts — Design Spec
+# Alerts - Design Spec
 
 Date: 2026-04-17
-Status: approved — ready for implementation plan
+Status: approved - ready for implementation plan
 
 ## Goal
 
@@ -16,12 +16,12 @@ In-scope (v1):
 - Recovery alerts when a previously-firing condition clears (condition E)
 - Destinations: generic webhook, ntfy, Discord, Slack, Email (SMTP)
 - Hybrid config: destination secrets in env, rules in DB/UI
-- State-based dispatch (per-condition OK/ALERTING state, fire on transition only — no spam during prolonged outages)
+- State-based dispatch (per-condition OK/ALERTING state, fire on transition only - no spam during prolonged outages)
 - Test endpoint to validate destination wiring without waiting for an incident
 
 Out of scope (v2+):
 
-- Sustained-threshold alerts (N consecutive breaches) — condition A with a sensible streak subsumes 80% of use cases
+- Sustained-threshold alerts (N consecutive breaches) - condition A with a sensible streak subsumes 80% of use cases
 - Statistical deviation alerts (>2σ vs rolling baseline)
 - Quiet hours / mute / acknowledge / severity
 - Cooldown / re-fire reminders
@@ -52,17 +52,17 @@ Measurements with `status !== 'success'` cannot evaluate conditions A (values ar
 ```
 lib/alerts/
   types.ts            AlertKind, AlertEvent, AlertState, AlertRules, AlertPayload, DeliveryResult
-  config.ts           loadAlertConfig() — zod-validated env parsing for destinations
-  rules.ts            getAlertRules() / setAlertRules() — reads/writes the `alertRules` key in `settings`
-  state.ts            readAlertState() — last event per kind → OK|ALERTING
-  streak.ts           computeFailureStreak() — counts consecutive non-success ending at current
+  config.ts           loadAlertConfig() - zod-validated env parsing for destinations
+  rules.ts            getAlertRules() / setAlertRules() - reads/writes the `alertRules` key in `settings`
+  state.ts            readAlertState() - last event per kind → OK|ALERTING
+  streak.ts           computeFailureStreak() - counts consecutive non-success ending at current
   evaluate.ts         evaluateAlerts({measurement, streakCount, currentState, rules}) → AlertTransition[]
                       Pure function. 100% unit-testable.
   format.ts           formatMessage(transition, measurement, rules) → {title, body}
                       Pure function. TZ-aware timestamps (container TZ, e.g. Europe/Paris).
   dispatch.ts         dispatchAlert(transition, destinations, rules) → Record<name, DeliveryResult>
                       Promise.allSettled + per-destination 10s timeout.
-  handle.ts           handleAlertsForMeasurement(measurement) — top-level glue called after
+  handle.ts           handleAlertsForMeasurement(measurement) - top-level glue called after
                       broadcastMeasurement() in lib/fastcli/runner.ts
   destinations/
     index.ts          Destination interface + factory returning all 5 destinations
@@ -73,7 +73,7 @@ lib/alerts/
     smtp.ts           nodemailer.createTransport(...).sendMail(...)
 ```
 
-Integration point — exactly one call added to `lib/fastcli/runner.ts`:
+Integration point - exactly one call added to `lib/fastcli/runner.ts`:
 
 ```ts
 // in runMeasurement(), after broadcastMeasurement(row)
@@ -153,15 +153,15 @@ type AlertPayload = {
 
 Per-destination mapping:
 
-**webhook** — `POST $SPEEDTEST_WEBHOOK_URL` with `Content-Type: application/json`, headers merged from `SPEEDTEST_WEBHOOK_HEADERS` (JSON string, zod-validated, invalid → warn + destination treated as unconfigured). Body = the full `AlertPayload`.
+**webhook** - `POST $SPEEDTEST_WEBHOOK_URL` with `Content-Type: application/json`, headers merged from `SPEEDTEST_WEBHOOK_HEADERS` (JSON string, zod-validated, invalid → warn + destination treated as unconfigured). Body = the full `AlertPayload`.
 
-**ntfy** — `POST $SPEEDTEST_NTFY_URL` (URL includes the topic). Headers: `X-Title: <title>`, `X-Priority: urgent` (fired) or `default` (resolved), `X-Tags: warning,rotating_light` (fired) or `white_check_mark` (resolved), `Authorization: Bearer $SPEEDTEST_NTFY_TOKEN` when set. Body = plain text `<body>`.
+**ntfy** - `POST $SPEEDTEST_NTFY_URL` (URL includes the topic). Headers: `X-Title: <title>`, `X-Priority: urgent` (fired) or `default` (resolved), `X-Tags: warning,rotating_light` (fired) or `white_check_mark` (resolved), `Authorization: Bearer $SPEEDTEST_NTFY_TOKEN` when set. Body = plain text `<body>`.
 
-**discord** — `POST $SPEEDTEST_DISCORD_WEBHOOK`. Body: `{ embeds: [{ title, description: body, color: 15548997 (red, fired) | 5763719 (green, resolved), timestamp: ISO, footer: { text: "speedtest-monitor" } }] }`.
+**discord** - `POST $SPEEDTEST_DISCORD_WEBHOOK`. Body: `{ embeds: [{ title, description: body, color: 15548997 (red, fired) | 5763719 (green, resolved), timestamp: ISO, footer: { text: "speedtest-monitor" } }] }`.
 
-**slack** — `POST $SPEEDTEST_SLACK_WEBHOOK`. Body: `{ text: title (fallback for mobile), blocks: [header + mrkdwn section with observed/threshold/at] }`.
+**slack** - `POST $SPEEDTEST_SLACK_WEBHOOK`. Body: `{ text: title (fallback for mobile), blocks: [header + mrkdwn section with observed/threshold/at] }`.
 
-**smtp** — nodemailer `createTransport({ host, port, secure, auth })` where `secure` is `true` if port=465 else `false` unless `SPEEDTEST_SMTP_SECURE` overrides. Subject: `[Speedtest] <title>`. Plain-text body with observed/threshold/at + optional dashboard link from `SPEEDTEST_PUBLIC_URL`.
+**smtp** - nodemailer `createTransport({ host, port, secure, auth })` where `secure` is `true` if port=465 else `false` unless `SPEEDTEST_SMTP_SECURE` overrides. Subject: `[Speedtest] <title>`. Plain-text body with observed/threshold/at + optional dashboard link from `SPEEDTEST_PUBLIC_URL`.
 
 Dispatch logic:
 
@@ -211,9 +211,9 @@ Parsed at boot by `loadAlertConfig()` with zod. Invalid values log a warning and
 
 | Method | Path                   | Body / Query                                            | Returns                                                                                      |
 | ------ | ---------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| GET    | `/api/alerts/rules`    | —                                                       | `{...AlertRules, destinationsConfigured: Record<name, boolean>}` — **never** returns secrets |
+| GET    | `/api/alerts/rules`    | -                                                       | `{...AlertRules, destinationsConfigured: Record<name, boolean>}` - **never** returns secrets |
 | PATCH  | `/api/alerts/rules`    | `Partial<AlertRules>` (zod-validated)                   | updated rules                                                                                |
-| POST   | `/api/alerts/test`     | `{destination?: name}` — if absent tests all configured | `Record<name, DeliveryResult>`                                                               |
+| POST   | `/api/alerts/test`     | `{destination?: name}` - if absent tests all configured | `Record<name, DeliveryResult>`                                                               |
 | GET    | `/api/alerts?limit=50` | `limit` query (default 50, max 500)                     | `{alerts: Alert[]}`                                                                          |
 
 WebSocket broadcast: after a dispatch completes, `broadcastAlert({id, kind, event, deliveryStatus, ...})` pushes to connected clients so the UI history panel updates live.
@@ -263,7 +263,7 @@ Colocated `.test.ts` files, vitest. Pure modules first, then adapters, then inte
 | `lib/alerts/destinations/smtp.test.ts`    | nodemailer mocked: subject, from/to, secure/port logic                                                                                            |
 | `lib/alerts/dispatch.test.ts`             | parallel dispatch, per-destination timeout, partial failures don't bubble                                                                         |
 | `lib/alerts/streak.test.ts`               | fixtures (alternating success/fail, all-fail, all-success, empty)                                                                                 |
-| `lib/alerts/handle.test.ts`               | integration with `:memory:` sqlite — insert → evaluate → dispatch stub → update delivery_status                                                   |
+| `lib/alerts/handle.test.ts`               | integration with `:memory:` sqlite - insert → evaluate → dispatch stub → update delivery_status                                                   |
 | `app/api/alerts/rules.test.ts`            | GET never returns secrets, PATCH zod-valid, destinationsConfigured correctness                                                                    |
 | `app/api/alerts/test/route.test.ts`       | dispatches to all configured when no body, or to specified one                                                                                    |
 
@@ -284,12 +284,12 @@ Rollback: `DROP TABLE alerts; DELETE FROM settings WHERE key='alertRules';`
 
 ## Non-goals / decisions deferred
 
-- **Quiet hours / mute / ack / severity levels** — YAGNI for v1; the "fire on transition only" model already prevents the main pain (spam). Revisit if users ask.
-- **Cooldown / re-fire reminders** — same reasoning; users who miss a push have the dashboard.
-- **Statistical deviation detection (condition D)** — requires rolling baseline storage, tuning, and anomaly-threshold UX. Separate spec when demand justifies it.
-- **Sustained-threshold (condition B)** — immediate threshold + a sensible user-chosen threshold value covers this. If false positives surface, revisit.
-- **Multiple named rule sets** — v1 is one global rule set. Multi-rule config surface adds UI/DB complexity we don't need yet.
-- **Dedicated `/alerts` history page** — collapsible panel in the Alerts settings card is enough; a full page is worth it once we have filtering/search needs.
+- **Quiet hours / mute / ack / severity levels** - YAGNI for v1; the "fire on transition only" model already prevents the main pain (spam). Revisit if users ask.
+- **Cooldown / re-fire reminders** - same reasoning; users who miss a push have the dashboard.
+- **Statistical deviation detection (condition D)** - requires rolling baseline storage, tuning, and anomaly-threshold UX. Separate spec when demand justifies it.
+- **Sustained-threshold (condition B)** - immediate threshold + a sensible user-chosen threshold value covers this. If false positives surface, revisit.
+- **Multiple named rule sets** - v1 is one global rule set. Multi-rule config surface adds UI/DB complexity we don't need yet.
+- **Dedicated `/alerts` history page** - collapsible panel in the Alerts settings card is enough; a full page is worth it once we have filtering/search needs.
 
 ## Open questions
 

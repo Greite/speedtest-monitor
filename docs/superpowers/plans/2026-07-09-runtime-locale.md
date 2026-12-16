@@ -23,7 +23,7 @@
 
 ---
 
-### Task 1: `lib/runtime-config.ts` — validated runtime display config
+### Task 1: `lib/runtime-config.ts` - validated runtime display config
 
 **Files:**
 
@@ -159,7 +159,7 @@ rtk git commit -m "feat(config): runtime display config with locale/timezone val
 
 ---
 
-### Task 2: `lib/format.ts` — lazy locale-aware formatters
+### Task 2: `lib/format.ts` - lazy locale-aware formatters
 
 **Files:**
 
@@ -348,7 +348,7 @@ rtk git commit -m "refactor(format): lazy locale-aware formatters from runtime c
 
 ---
 
-### Task 3: `app/layout.tsx` — inject config before hydration, force dynamic rendering
+### Task 3: `app/layout.tsx` - inject config before hydration, force dynamic rendering
 
 **Files:**
 

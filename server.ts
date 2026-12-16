@@ -56,7 +56,7 @@ async function main() {
     handle(req, res);
   });
 
-  // noServer: ws will not install its own upgrade listener — we route manually.
+  // noServer: ws will not install its own upgrade listener - we route manually.
   const wss = new WebSocketServer({ noServer: true });
   attachWsBroadcaster(wss);
 
@@ -72,7 +72,7 @@ async function main() {
     }
 
     // Reject cross-origin WebSocket hijacking attempts (browsers don't apply
-    // CORS preflight to WS — cookies may be auto-attached from a malicious page).
+    // CORS preflight to WS - cookies may be auto-attached from a malicious page).
     const origin = req.headers.origin;
     if (origin !== undefined && !trustedOrigins.has(origin)) {
       logger.warn(`[ws] rejected cross-origin upgrade from ${origin}`);
