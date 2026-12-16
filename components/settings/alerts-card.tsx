@@ -220,7 +220,7 @@ export function AlertsCard() {
               value={rules.thresholds.downloadMbps}
               onChange={(v) => setThreshold('downloadMbps', positiveOrNull(v))}
               isDisabled={readOnly}
-              className="tabular-nums"
+              controlClassName="tabular-nums"
             />
             <NumberInput
               label="Upload below (Mbps)"
@@ -228,7 +228,7 @@ export function AlertsCard() {
               value={rules.thresholds.uploadMbps}
               onChange={(v) => setThreshold('uploadMbps', positiveOrNull(v))}
               isDisabled={readOnly}
-              className="tabular-nums"
+              controlClassName="tabular-nums"
             />
             <NumberInput
               label="Latency above (ms)"
@@ -236,7 +236,7 @@ export function AlertsCard() {
               value={rules.thresholds.latencyMs}
               onChange={(v) => setThreshold('latencyMs', positiveOrNull(v))}
               isDisabled={readOnly}
-              className="tabular-nums"
+              controlClassName="tabular-nums"
             />
             <NumberInput
               label="Bufferbloat above (ms)"
@@ -244,7 +244,7 @@ export function AlertsCard() {
               value={rules.thresholds.bufferBloatMs}
               onChange={(v) => setThreshold('bufferBloatMs', positiveOrNull(v))}
               isDisabled={readOnly}
-              className="tabular-nums"
+              controlClassName="tabular-nums"
             />
             <NumberInput
               label="Failure streak"
@@ -253,7 +253,7 @@ export function AlertsCard() {
               value={rules.failureStreak}
               onChange={(v) => setRules({ ...rules, failureStreak: positiveOrNull(v) })}
               isDisabled={readOnly}
-              className="tabular-nums"
+              controlClassName="tabular-nums"
             />
           </div>
         </div>

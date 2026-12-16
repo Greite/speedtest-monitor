@@ -111,7 +111,7 @@ function IntervalCard({ initialMinutes, envDefault }: { initialMinutes: number; 
           isDisabled={readOnly}
           description={`env default: ${envDefault} - between 1 and 1440 - changes apply immediately`}
           status={fieldStatus(error, dirty, valid)}
-          className="tabular-nums"
+          controlClassName="tabular-nums"
           {...({ inputMode: 'numeric', pattern: '[0-9]*' } satisfies NativeInputAttrs)}
         />
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -207,7 +207,7 @@ function RetentionCard({ initialRetentionDays, envDefault }: { initialRetentionD
           isDisabled={readOnly}
           description={`env default: ${envDefault} - between 1 and 3650 - purge runs daily at 03:00`}
           status={fieldStatus(error, dirty, valid)}
-          className="tabular-nums"
+          controlClassName="tabular-nums"
           {...({ inputMode: 'numeric', pattern: '[0-9]*' } satisfies NativeInputAttrs)}
         />
         <div className="flex items-center gap-2 text-xs text-muted-foreground">

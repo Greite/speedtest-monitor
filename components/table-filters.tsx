@@ -213,7 +213,7 @@ export function TableFilters({
                 label="From date and time"
                 isLabelHidden
                 size="sm"
-                className="flex-wrap"
+                controlClassName="flex-wrap"
                 value={toISODateTimeValue(timeVal.from)}
                 onChange={(v) => onChange(withTimeRange(value, { from: parseTime(v ?? ''), to: timeVal.to }))}
               />
@@ -221,7 +221,7 @@ export function TableFilters({
                 label="To date and time"
                 isLabelHidden
                 size="sm"
-                className="flex-wrap"
+                controlClassName="flex-wrap"
                 value={toISODateTimeValue(timeVal.to)}
                 onChange={(v) => onChange(withTimeRange(value, { from: timeVal.from, to: parseTime(v ?? '') }))}
               />
