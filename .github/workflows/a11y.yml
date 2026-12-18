@@ -23,7 +23,8 @@ jobs:
       - name: Check built theme freshness
         run: |
           bun run theme:build
-          git diff --exit-code lib/
+          # The generated headers name the CLI version; a bump that only changes them is not stale.
+          git diff --exit-code -I '^ \* (CLI|Core): @astryxdesign/' lib/
 
       - name: Build
         run: bun run build
