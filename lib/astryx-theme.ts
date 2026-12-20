@@ -36,6 +36,11 @@ export const astryxTheme = defineTheme({
     // Page canvas - mirrors --background.
     '--color-background-body': ['oklch(0.99 0.002 250)', 'oklch(0.135 0.01 260)'],
     '--color-border': ['oklch(0.922 0 0)', 'oklch(1 0 0 / 10%)'],
+    // Neutral 0.7.29 softened these to #D4D4D4/#525252 and #0000000E/#FFFFFF0C:
+    // input borders fell to ~1.5:1 and the focus ring (inset accent-muted)
+    // became near-invisible. Keep the pre-0.7.29 values (WCAG 1.4.11, 3:1).
+    '--color-border-control': ['#848484', '#777777'],
+    '--color-accent-muted': ['#d4d4d4', '#474747'],
     // Astryx Theme wrapper sets `color: var(--color-text-primary)` app-wide -
     // mirrors --foreground.
     '--color-text-primary': ['oklch(0.145 0 0)', 'oklch(0.985 0 0)'],
